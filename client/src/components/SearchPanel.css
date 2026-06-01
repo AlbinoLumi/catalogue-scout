@@ -1,0 +1,120 @@
+.search-panel {
+  background: #18181f;
+  border: 1px solid #2d2d3a;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 32px;
+}
+
+.panel-title {
+  margin-bottom: 24px;
+}
+.panel-title h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #f1f5f9;
+}
+.panel-title p {
+  font-size: 12px;
+  color: #475569;
+  margin-top: 4px;
+}
+
+.field-group {
+  margin-bottom: 20px;
+}
+.field-group > label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+
+.field-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.field-row .field-group {
+  flex: 1;
+  min-width: 140px;
+}
+
+input[type='number'],
+select {
+  width: 100%;
+  background: #0f0f13;
+  border: 1px solid #2d2d3a;
+  border-radius: 8px;
+  color: #e2e8f0;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+input[type='number']:focus,
+select:focus {
+  border-color: #7c3aed;
+}
+select option { background: #18181f; }
+
+/* Genre chips */
+.genre-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.genre-chip {
+  background: #0f0f13;
+  border: 1px solid #2d2d3a;
+  color: #94a3b8;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.genre-chip:hover {
+  border-color: #7c3aed;
+  color: #c4b5fd;
+}
+.genre-chip.active {
+  background: #3b0764;
+  border-color: #7c3aed;
+  color: #e9d5ff;
+}
+
+/* Radio group */
+.radio-group {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #cbd5e1;
+  cursor: pointer;
+}
+.radio-label input { accent-color: #7c3aed; }
+
+/* Submit button */
+.search-btn {
+  background: #7c3aed;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  margin-top: 8px;
+}
+.search-btn:hover:not(:disabled) { background: #6d28d9; }
+.search-btn:disabled { opacity: 0.5; cursor: not-allowed; }
