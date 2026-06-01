@@ -4,7 +4,7 @@ import SearchPanel from './components/SearchPanel';
 import ResultsTable from './components/ResultsTable';
 import './App.css';
 
-const API = 'http://localhost:3001';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 export default function App() {
   const [results, setResults] = useState([]);

@@ -5,7 +5,21 @@ const axios = require('axios');
 const cheerio = require('cheerio');
 
 const app = express();
-app.use(cors());
+
+const ALLOWED_ORIGINS = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  process.env.CLIENT_URL, // set this in Railway to your Vercel URL
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, cb) => {
+    // allow server-to-server requests (no origin) and known origins
+    if (!origin || ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+    cb(new Error(`CORS: origin ${origin} not allowed`));
+  },
+  credentials: true,
+}));
 app.use(express.json());
 
 const PORT = process.env.PORT || 3001;
@@ -427,6 +441,9 @@ app.get('/api/search', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+
+// ─── Health check (Railway uses this to confirm the service is up) ────────────
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 // ─── Scrape contact from a specific URL ───────────────────────────────────────
 app.get('/api/scrape-contact', async (req, res) => {
