@@ -453,6 +453,10 @@ app.get('/api/scrape-contact', async (req, res) => {
   res.json({ email });
 });
 
-app.listen(PORT, () =>
-  console.log(`Band Catalogue Scraper API running on http://localhost:${PORT}`)
-);
+if (!process.env.VERCEL) {
+  app.listen(PORT, () =>
+    console.log(`Band Catalogue Scraper API running on http://localhost:${PORT}`)
+  );
+}
+
+module.exports = app;
